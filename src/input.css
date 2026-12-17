@@ -193,7 +193,7 @@ input::placeholder, textarea::placeholder { color: rgb(var(--slate-500)); opacit
 
 /* Match the business video previews to the live-product screenshots. */
 #projects video[src="img/canteen.mp4"],
-#projects video[src="img/hospital.mp4"] { aspect-ratio: 1568 / 774; }
+#projects video[src^="img/hospital.mp4"] { aspect-ratio: 1568 / 774; }
 
 /* Arroscape project card */
 .game-card { display: grid; background: rgb(var(--slate-900) / .6); }
