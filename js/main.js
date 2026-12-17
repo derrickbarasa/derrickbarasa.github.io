@@ -252,7 +252,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     });
 })();
 
-// Hero recordings: one video, three systems. Advances when a clip ends, never autoplays under reduced motion, always pausable
+// Hero recordings: one video, four systems. Advances when a clip ends, never autoplays under reduced motion, always pausable
 (function () {
     const v = document.getElementById('hero-video');
     const tabs = Array.from(document.querySelectorAll('.hero-tab'));

@@ -6,7 +6,8 @@
     "watch": "tailwindcss -c tailwind.config.js -i src/input.css -o css/style.css --watch",
     "record:canteen": "node scripts/record-canteen.js",
     "record:sms": "node scripts/record-sms.js",
-    "record:hospital": "node scripts/record-hospital.js"
+    "record:hospital": "node scripts/record-hospital.js",
+    "record:pos": "node scripts/record-pos.js"
   },
   "devDependencies": {
     "ffmpeg-static": "5.2.0",

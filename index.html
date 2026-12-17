@@ -187,7 +187,7 @@
     }
     </script>
     <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
-    <link rel="stylesheet" href="css/style.css?v=eb7c2605">
+    <link rel="stylesheet" href="css/style.css?v=f72a7ce1">
     <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="fonts/jetbrains-mono-latin.woff2" crossorigin>
     <link rel="preload" as="image" href="img/sms.webp?v=3" fetchpriority="high">
@@ -273,7 +273,8 @@
                 <div class="hero-tabs" role="tablist" aria-label="Choose a system">
                     <button type="button" role="tab" class="hero-tab" aria-selected="true" data-src="img/sms.mp4?v=3" data-poster="img/sms.webp?v=3" data-title="School Management System" data-note="One system that runs a whole school, headed by the principal. Admissions, student records, fee collection by M-PESA, attendance, exams and report cards.">School</button>
                     <button type="button" role="tab" class="hero-tab" aria-selected="false" tabindex="-1" data-src="img/hospital.mp4?v=3" data-poster="img/hospital.webp?v=3" data-title="MedicAid hospital system" data-note="Runs a hospital day to day: patient records, admissions, pharmacy, lab and billing, with a separate login for doctors, nurses and other staff.">Hospital</button>
-                    <button type="button" role="tab" class="hero-tab" aria-selected="false" tabindex="-1" data-src="img/ratiba.mp4" data-poster="img/ratiba.webp" data-title="Ratiba appointment booking" data-note="Customers pick a service, a person and a time, and book without an account. The owner sees every booking on a day timeline, with staff hours, breaks and days off respected." data-href="https://github.com/derrickbarasa/appointment_booking" data-label="View the source on GitHub &nearr;">Ratiba</button>
+                    <button type="button" role="tab" class="hero-tab" aria-selected="false" tabindex="-1" data-src="img/ratiba.mp4" data-poster="img/ratiba.webp" data-title="Ratiba appointment booking" data-note="Customers pick a service, a person and a time, and book without an account. The owner sees every booking on a day timeline, with staff hours, breaks and days off respected.">Ratiba</button>
+                    <button type="button" role="tab" class="hero-tab" aria-selected="false" tabindex="-1" data-src="img/pos.mp4?v=1" data-poster="img/pos.webp?v=1" data-title="POS for shops and restaurants" data-note="A till that keeps selling offline, restaurant tables with dish options sent to the kitchen and bar screens, and a back office with the day's sales.">POS</button>
                 </div>
                 <figcaption class="hero-cap"><strong id="hero-title">School Management System</strong> <span id="hero-note">One system that runs a whole school, headed by the principal. Admissions, student records, fee collection by M-PESA, attendance, exams and report cards.</span> <a id="hero-link" href="#" target="_blank" rel="noopener noreferrer nofollow" hidden>Open the live system &nearr;</a><span id="hero-private">Recording of the real system. Private repository, code on request.</span></figcaption>
             </figure>
@@ -284,7 +285,7 @@
     <section id="projects" class="sec">
         <div class="wrap">
             <h2 class="sec-title">Systems I have built</h2>
-            <p class="sec-lede">Twelve projects, from compliance and hospital systems to an Android puzzle game. Each card says what the system does and what it is built with. The short videos are silent recordings of the real software.</p>
+            <p class="sec-lede">Thirteen projects, from compliance and hospital systems to an Android puzzle game. Each card says what the system does and what it is built with. The short videos are silent recordings of the real software.</p>
 
             <!-- Featured -->
             <h3 class="sub-title">Live products</h3>
@@ -519,6 +520,26 @@
                     </div>
                 </div>
 
+                <!-- POS for shops and restaurants -->
+                <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl p-5 sm:p-6 flex flex-col justify-between hover:border-slate-700 transition-all">
+                    <div>
+                <div class="relative -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-5 rounded-t-xl overflow-hidden border-b border-slate-800/80 bg-slate-800"><video class="demo-video w-full aspect-video object-cover object-top" src="img/pos.mp4?v=1" data-poster="img/pos.webp?v=1" width="640" height="360" muted loop playsinline preload="none" aria-label="Short silent demo of the POS: a cashier signs in with a PIN, puts a table's order together with dish options, sends it to the kitchen and bar, checks the floor plan, moves tickets along the kitchen screen, then the owner's dashboard shows the day's sales"></video><button type="button" class="demo-toggle" aria-label="Pause demo video" aria-pressed="false"><svg class="ic i-pause" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true"><use href="#i12"/></svg><svg class="ic i-play" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><use href="#i13"/></svg></button></div>
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="text-lg font-bold text-white">POS for shops and restaurants</h4>
+                            <span class="text-xs font-mono bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Retail</span>
+                        </div>
+                        <p class="text-slate-400 text-xs mb-4 leading-relaxed">A till and stock system that many businesses can share: shops, restaurants and service businesses. The till works like a supermarket checkout, keeps selling when the internet drops and catches up afterwards, and takes cash, M-PESA and split payments. Restaurants get tables, dish options, split and merged bills, and tickets that go to the kitchen and bar screens. The back office covers stock, purchasing, shifts, customers with loyalty points and credit, KRA tax receipts (eTIMS) and reports, with each staff role seeing only what it should.</p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[12px] font-mono px-2 py-0.5 bg-slate-800 text-slate-400 rounded">Java Vert.x</span>
+                            <span class="text-[12px] font-mono px-2 py-0.5 bg-slate-800 text-slate-400 rounded">Vue.js</span>
+                            <span class="text-[12px] font-mono px-2 py-0.5 bg-slate-800 text-slate-400 rounded">JavaScript</span>
+                            <span class="text-[12px] font-mono px-2 py-0.5 bg-slate-800 text-slate-400 rounded">PostgreSQL</span>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[12px] font-mono"><span class="text-slate-500"><svg class="ic" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><use href="#i4"/></svg> Built and tested locally, not yet hosted</span><span class="text-slate-500 flex items-center gap-1.5"><svg class="ic" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><use href="#i14"/></svg> Private repo, code on request</span></div>
+                    </div>
+                </div>
             </div>
 
             <!-- Arroscape -->
@@ -561,7 +582,7 @@
                 <summary class="more-bar">
                     <span class="more-bar-text">
                         <span class="when-closed more-bar-title">Show more projects</span><span class="when-open more-bar-title">Show fewer projects</span>
-                        <span class="more-bar-sub">Tayari CRM website, Derrick Gallery, remitcore, 13 side projects and 4 projects in development</span>
+                        <span class="more-bar-sub">Tayari CRM website, Derrick Gallery, remitcore, 13 side projects and 3 projects in development</span>
                     </span>
                     <span class="more-bar-icon"><svg class="ic chev" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><use href="#i15"/></svg></span>
                 </summary>
@@ -664,7 +685,7 @@
             <p class="text-slate-400 text-sm font-mono flex flex-wrap items-center gap-x-3 gap-y-1"><a href="https://github.com/derrickbarasa/timer" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:text-brand-600 transition-colors">Timer</a> <span class="text-slate-500">(C)</span><span class="text-slate-600" aria-hidden="true">&bull;</span><a href="https://github.com/derrickbarasa/translater" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:text-brand-600 transition-colors">Translator</a> <span class="text-slate-500">(Python)</span><span class="text-slate-600" aria-hidden="true">&bull;</span><a href="https://github.com/derrickbarasa/avatar" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:text-brand-600 transition-colors">Avatar Maker</a> <span class="text-slate-500">(Python)</span><span class="text-slate-600" aria-hidden="true">&bull;</span><span class="text-slate-300">Content Crawler</span> <span class="text-slate-500">(Java, Vue, private repo)</span><span class="text-slate-600" aria-hidden="true">&bull;</span><a href="https://breaker.derrickbarasa.online" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:text-brand-600 transition-colors">Rebreak</a> <span class="text-slate-500">(JavaScript, <a href="https://github.com/derrickbarasa/breaker" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">source</a>)</span><span class="text-slate-600" aria-hidden="true">&bull;</span><a href="https://statement.derrickbarasa.online/" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:text-brand-600 transition-colors">M-Pesa Analysis</a> <span class="text-slate-500">(JavaScript)</span><span class="text-slate-600" aria-hidden="true">&bull;</span><a href="https://derrickbarasa.online/evolution/" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:text-brand-600 transition-colors">Tiny City</a> <span class="text-slate-500">(Python, <a href="https://github.com/derrickbarasa/evolution" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">source</a>)</span><span class="text-slate-600" aria-hidden="true">&bull;</span><a href="https://github.com/derrickbarasa/mat" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:text-brand-600 transition-colors">Matatu Rush</a> <span class="text-slate-500">(JavaScript, with a 3D Nairobi matatu sim)</span><span class="text-slate-600" aria-hidden="true">&bull;</span><a href="https://derrickbarasa.online/tao/" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:text-brand-600 transition-colors">Tao</a> <span class="text-slate-500">(JavaScript, <a href="https://github.com/derrickbarasa/tao" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors">source</a>)</span><span class="text-slate-600" aria-hidden="true">&bull;</span><span class="text-slate-300">Notetaker</span> <span class="text-slate-500">(Python, faster-whisper, Ollama, private repo)</span><span class="text-slate-600" aria-hidden="true">&bull;</span><span class="text-slate-300">Fractured Frontline</span> <span class="text-slate-500">(JavaScript, Three.js, private repo)</span><span class="text-slate-600" aria-hidden="true">&bull;</span><a href="https://github.com/derrickbarasa/simple-web" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:text-brand-600 transition-colors">Fashion Gallery</a> <span class="text-slate-500">(JavaScript)</span><span class="text-slate-600" aria-hidden="true">&bull;</span><a href="https://github.com/derrickbarasa/cake" target="_blank" rel="noopener noreferrer" class="text-brand-500 hover:text-brand-600 transition-colors">Birthday Cake</a> <span class="text-slate-500">(JavaScript)</span></p>
             <!-- Group 4: In development -->
             <h3 class="sub-title">In development</h3>
-            <p class="text-slate-400 text-sm mb-6 -mt-2 max-w-2xl">Four systems in development. The POS has its server side, back office and cashier till built; the library and marketing engine have their server side done and their screens under way; the accounting system is server side only so far.</p>
+            <p class="text-slate-400 text-sm mb-6 -mt-2 max-w-2xl">Three systems in development. The library and marketing engine have their server side done and their screens under way; the accounting system is server side only so far.</p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
                 <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl p-5 sm:p-6">
                     <div class="flex justify-between items-start mb-4">
@@ -678,19 +699,6 @@
                     </ul>
                     <div class="flex flex-wrap gap-2 mb-4"><span class="text-xs font-mono px-2 py-1 bg-slate-800 text-slate-300 rounded">Java</span><span class="text-xs font-mono px-2 py-1 bg-slate-800 text-slate-300 rounded">Vert.x</span><span class="text-xs font-mono px-2 py-1 bg-slate-800 text-slate-300 rounded">Vue.js</span><span class="text-xs font-mono px-2 py-1 bg-slate-800 text-slate-300 rounded">PostgreSQL</span></div>
                     <span class="text-slate-500 text-[12px] font-mono">Backend done, front end in progress. Code on request.</span>
-                </div>
-                <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl p-5 sm:p-6">
-                    <div class="flex justify-between items-start mb-4">
-                        <h4 class="text-xl font-bold text-white">POS Platform</h4>
-                        <span class="text-xs font-mono bg-amber-500/10 text-amber-400 px-2.5 py-1 rounded border border-amber-500/20">In development</span>
-                    </div>
-                    <p class="text-slate-400 text-sm mb-4 leading-relaxed">A till and stock system that many businesses can share: shops, restaurants and service businesses. Sales, stock, purchasing, shifts, customers, receipts and reports.</p>
-                    <ul class="text-xs text-slate-400 space-y-2 mb-4 font-mono">
-                        <li class="flex items-center gap-2"><svg class="ic text-brand-500" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true"><use href="#i3"/></svg> M-PESA payments and KRA tax receipts (eTIMS)</li>
-                        <li class="flex items-center gap-2"><svg class="ic text-brand-500" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true"><use href="#i3"/></svg> Till keeps selling offline, restaurant tables with split and merged bills, kitchen screen</li>
-                    </ul>
-                    <div class="flex flex-wrap gap-2 mb-4"><span class="text-xs font-mono px-2 py-1 bg-slate-800 text-slate-300 rounded">Java</span><span class="text-xs font-mono px-2 py-1 bg-slate-800 text-slate-300 rounded">Vert.x</span><span class="text-xs font-mono px-2 py-1 bg-slate-800 text-slate-300 rounded">Vue.js</span><span class="text-xs font-mono px-2 py-1 bg-slate-800 text-slate-300 rounded">PostgreSQL</span></div>
-                    <span class="text-slate-500 text-[12px] font-mono">Backend, back office and cashier till built, with automated, end-to-end and load tests. Not yet hosted. Code on request.</span>
                 </div>
                 <div class="bg-slate-900/60 border border-slate-800/80 rounded-xl p-5 sm:p-6">
                     <div class="flex justify-between items-start mb-4">
@@ -1027,6 +1035,6 @@
 
     <a id="wa-float" href="https://wa.me/254793539606?text=Hi%20Derrick%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener noreferrer" aria-label="Chat with Derrick on WhatsApp" class="wa-float"><svg class="ic" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><use href="#i17"/></svg><span class="wa-label">Chat on WhatsApp</span></a>
 
-    <script src="js/main.js?v=8c983716" defer></script>
+    <script src="js/main.js?v=0f47bcfd" defer></script>
 </body>
 </html>

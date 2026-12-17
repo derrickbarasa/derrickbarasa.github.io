@@ -78,7 +78,7 @@ async function recordClip(name, script) {
   const t = () => (Date.now() - t0) / 1000;
   const settled = () => p.waitForFunction(() => !document.querySelector('.v-skeleton-loader, .v-progress-linear--active, .v-progress-circular'), null, { timeout: 15000 }).catch(() => {});
   const load = async fn => { const s = t(); await fn(); await p.waitForLoadState('networkidle'); await settled(); await p.waitForTimeout(900); cuts.push([s, t() - 0.3]); };
-  const move = async loc => { await loc.scrollIntoViewIfNeeded(); const b = await loc.boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 25 }); };
+  const move = async (loc, steps = 25) => { await loc.scrollIntoViewIfNeeded(); const b = await loc.boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps }); };
   const nav = label => p.locator('.v-navigation-drawer a', { hasText: label }).first();
   const go = async label => { await move(nav(label)); await p.waitForTimeout(250); await load(async () => { await nav(label).click(); await p.waitForTimeout(600); }); };
   await script({ p, load, move, go, wait: ms => p.waitForTimeout(ms) });
