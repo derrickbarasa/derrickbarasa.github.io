@@ -8,7 +8,8 @@
     "record:sms": "node scripts/record-sms.js",
     "record:hospital": "node scripts/record-hospital.js",
     "record:pos": "node scripts/record-pos.js",
-    "resume": "node scripts/build-resume.js"
+    "resume": "node scripts/build-resume.js",
+    "og": "node scripts/build-og.js"
   },
   "devDependencies": {
     "ffmpeg-static": "5.2.0",

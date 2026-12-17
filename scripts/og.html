@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Source for img/og.jpg, the picture shown when the site is shared. Edit here, then run npm run og (the POS screen is a frame of img/pos.mp4). -->
+<style>
+  @font-face { font-family: 'Source Serif 4'; src: url(../fonts/source-serif-4-latin.woff2) format('woff2'); font-weight: 200 900; }
+  @font-face { font-family: 'Montserrat'; src: url(../fonts/montserrat-latin.woff2) format('woff2'); font-weight: 100 900; }
+  @font-face { font-family: 'JetBrains Mono'; src: url(../fonts/jetbrains-mono-latin.woff2) format('woff2'); font-weight: 100 800; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #f6f4ee; font-family: 'Montserrat', sans-serif; color: #1e1f1c; position: relative; }
+  .text { position: absolute; left: 64px; top: 58px; width: 560px; }
+  .logo { height: 46px; }
+  .kicker { margin-top: 46px; font-size: 17px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #365849; }
+  h1 { margin-top: 14px; font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 56px; line-height: 1.08; letter-spacing: -.01em; }
+  .who { margin-top: 26px; font-size: 21px; color: #4d4e48; }
+  .who b { color: #1e1f1c; font-weight: 600; }
+  .tags { position: absolute; left: 64px; bottom: 50px; font-family: 'JetBrains Mono', monospace; font-size: 17px; color: #605f59; letter-spacing: .02em; }
+  .tags i { font-style: normal; color: #365849; padding: 0 10px; }
+  .shot { position: absolute; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid #ded9ce; box-shadow: 0 18px 40px rgb(30 31 28 / .16); }
+  .shot img { display: block; width: 100%; }
+  .bar { height: 22px; background: #ebe7de; display: flex; gap: 6px; align-items: center; padding: 0 10px; }
+  .bar span { width: 8px; height: 8px; border-radius: 50%; background: #cfc9bc; }
+  .s1 { left: 640px; top: 58px; width: 500px; }
+  .s2 { left: 700px; top: 300px; width: 470px; }
+  .phone { position: absolute; left: 610px; top: 250px; width: 150px; border-radius: 22px; overflow: hidden; border: 5px solid #0d1f52; box-shadow: 0 20px 44px rgb(5 23 69 / .35); background: #fff; }
+  .phone img { display: block; width: 100%; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <img class="logo" src="../logo-mark-dark.webp" alt="">
+    <p class="kicker">Software developer in Nairobi</p>
+    <h1>I build custom software for schools, hospitals and businesses.</h1>
+    <p class="who"><b>Derrick Barasa</b> · school, hospital, POS and payroll systems with M-PESA, and an Android game on Google Play</p>
+  </div>
+  <p class="tags">Java Vert.x<i>·</i>Vue.js<i>·</i>Flutter<i>·</i>PostgreSQL</p>
+  <div class="shot s1"><div class="bar"><span></span><span></span><span></span></div><img src="../img/hospital.webp" alt=""></div>
+  <div class="shot s2"><div class="bar"><span></span><span></span><span></span></div><img id="pos-frame" alt=""></div>
+  <div class="phone"><img src="../img/arroscape-home.webp" alt=""></div>
+</body>
+</html>
