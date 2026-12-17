@@ -63,6 +63,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .cs-tab { font-family: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace; font-size: .75rem; font-weight: 600; padding: .5rem 1rem; border-radius: .5rem; border: 1px solid rgb(var(--slate-800)); color: rgb(var(--slate-300)); background: transparent; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
 .cs-tab:hover { border-color: rgb(var(--brand-500)); color: rgb(var(--white)); }
 .cs-tab[aria-selected="true"] { background: rgb(var(--brand-500)); border-color: rgb(var(--brand-500)); color: rgb(var(--slate-950)); }
+/* Each case study borrows its system's colours: a deep band and a light accent that reads on it.
+   The tabs carry their own accent; the band follows the selected tab (data-cs, set in main.js). */
+#case-studies { transition: background-color .4s ease, border-color .4s ease; }
+#case-studies[data-cs] { --slate-300: 222 224 228; --slate-400: 200 204 210; --slate-500: 172 178 186; }
+#tab-cc, #panel-cc, #case-studies[data-cs="cc"] { --brand-500: 255 143 133; --brand-600: 255 178 170; }
+#tab-bio, #panel-bio, #case-studies[data-cs="bio"] { --brand-500: 94 214 196; --brand-600: 153 232 220; }
+#tab-med, #panel-med, #case-studies[data-cs="med"] { --brand-500: 132 188 240; --brand-600: 176 212 246; }
+#tab-sms, #panel-sms, #case-studies[data-cs="sms"] { --brand-500: 214 193 147; --brand-600: 232 217 186; }
+#case-studies[data-cs="cc"] { --slate-950: 50 24 27; --slate-900: 66 33 36; --slate-800: 94 53 56; --slate-700: 116 70 73; }
+#case-studies[data-cs="bio"] { --slate-950: 19 43 41; --slate-900: 27 58 55; --slate-800: 45 83 79; --slate-700: 61 103 98; }
+#case-studies[data-cs="med"] { --slate-950: 19 35 56; --slate-900: 27 48 74; --slate-800: 45 70 101; --slate-700: 61 89 122; }
+#case-studies[data-cs="sms"] { --slate-950: 29 46 63; --slate-900: 39 60 81; --slate-800: 58 82 105; --slate-700: 75 100 124; }
+@media (prefers-reduced-motion: reduce) { #case-studies { transition: none; } }
 #privacy > summary { list-style: none; }
 #privacy > summary::-webkit-details-marker { display: none; }
 .more-projects > summary { list-style: none; }

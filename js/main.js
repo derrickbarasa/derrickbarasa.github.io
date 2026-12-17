@@ -118,7 +118,9 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if (!tabs.length || !bar || !panels) return;
     bar.classList.remove('hidden'); bar.classList.add('flex');
     panels.classList.add('cs-stack');
+    const band = document.getElementById('case-studies');
     function show(i) {
+        if (band) band.dataset.cs = tabs[i].id.replace('tab-', '');
         tabs.forEach((t, k) => {
             const on = k === i;
             t.setAttribute('aria-selected', on);
