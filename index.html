@@ -162,7 +162,7 @@
     }
     </script>
     <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
-    <link rel="stylesheet" href="css/style.css?v=9970b1cc">
+    <link rel="stylesheet" href="css/style.css?v=f18a7135">
     <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="fonts/jetbrains-mono-latin.woff2" crossorigin>
     <link rel="preload" as="image" href="img/sms.webp?v=2" fetchpriority="high">
@@ -497,28 +497,40 @@
             </div>
 
             <!-- Arroscape -->
-            <div id="arroscape" class="game-wide mb-12 bg-slate-900/60 border border-slate-800/80 rounded-xl p-5 sm:p-6 flex flex-col justify-between hover:border-slate-700 transition-all">
-                <div>
-                    <div class="game-shots -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-5 rounded-t-xl border-b border-slate-800/80" role="group" aria-label="Arroscape screenshots. Swipe sideways to see more." tabindex="0">
-                        <div class="shot"><img src="img/arroscape-home.jpg" alt="Arroscape indigo home screen with daily puzzles, events, leagues and campaign levels" width="540" height="1085" loading="lazy" decoding="async"></div>
-                        <div class="shot"><img src="img/arroscape-board.jpg" alt="An Arroscape puzzle board with orange arrow paths and three lives" width="540" height="1085" loading="lazy" decoding="async"></div>
-                        <div class="shot"><img src="img/arroscape-leagues.jpg" alt="Arroscape weekly trial with three puzzles of rising difficulty" width="540" height="1085" loading="lazy" decoding="async"></div>
+            <article id="arroscape" class="game-card mb-12 border border-slate-800/80 rounded-xl overflow-hidden hover:border-slate-700 transition-colors">
+                <div class="game-body">
+                    <div class="game-head">
+                        <img class="game-icon" src="img/arroscape-icon.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                        <div class="min-w-0">
+                            <h4 class="text-xl font-bold text-white">Arroscape</h4>
+                            <p class="game-tagline">Clear the board, one free arrow at a time</p>
+                            <span class="game-badge"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>On Google Play</span>
+                        </div>
                     </div>
-                    <div class="flex justify-between items-start gap-2 mb-3">
-                        <h4 class="text-lg font-bold text-white">Arroscape</h4>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-mono bg-brand-500/10 text-brand-500 px-2 py-0.5 rounded"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>On Google Play</span>
-                    </div>
-                    <p class="text-slate-400 text-xs mb-4 leading-relaxed">An arrow puzzle game, free on Google Play. Tap arrows in the right order to clear blocked paths and untangle each board before your lives run out. Includes 1,000 campaign levels that grow from a few arrows to dense, shaped boards, with golden diamond arrows, tunnel boards and one-life challenges along the way. A fresh daily puzzle keeps a streak, and weekly Switchback events add something new. Plays offline with no account, and progress is saved on your device. Learn with an interactive tutorial and adjust sound, haptics and reduced motion in settings.</p>
-                </div>
-                <div>
-                    <div class="flex flex-wrap gap-1.5 mb-4"><span class="text-xs font-mono px-2 py-0.5 bg-slate-800 text-slate-400 rounded">Flutter</span><span class="text-xs font-mono px-2 py-0.5 bg-slate-800 text-slate-400 rounded">Dart</span></div>
+                    <p class="text-slate-400 text-sm mb-5 leading-relaxed">An arrow puzzle game for Android. Tap arrows in the right order to clear blocked paths and untangle each board before your lives run out. The campaign grows from a few arrows to dense, shaped boards, with golden diamond arrows, tunnel boards and one-life challenges along the way.</p>
+                    <ul class="game-facts">
+                        <li><strong>1,000</strong> campaign levels</li>
+                        <li><strong>Daily</strong> puzzle with a streak</li>
+                        <li><strong>Weekly</strong> Switchback events</li>
+                        <li><strong>Offline</strong> play, no account</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-1.5 mb-5"><span class="text-xs font-mono px-2 py-0.5 bg-slate-800 text-slate-400 rounded">Flutter</span><span class="text-xs font-mono px-2 py-0.5 bg-slate-800 text-slate-400 rounded">Dart</span></div>
                     <div class="game-actions">
-                        <a class="intro-primary" href="https://play.google.com/store/apps/details?id=com.nightcurrent.arrows" target="_blank" rel="noopener noreferrer" aria-describedby="arroscape-download-info" data-track="arroscape_play_click">Get it on Google Play</a>
+                        <a class="intro-primary" href="https://play.google.com/store/apps/details?id=com.nightcurrent.arrows" target="_blank" rel="noopener noreferrer" aria-describedby="arroscape-download-info" data-track="arroscape_play_click"><svg class="game-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.6 2.3a1.2 1.2 0 0 0-.6 1v17.4c0 .4.2.8.6 1l9.6-9.7-9.6-9.7Zm10.7 8.6 2.6-2.6-11-6.3 8.4 8.9Zm0 2.2-8.4 8.9 11-6.3-2.6-2.6Zm4.7-3.8-2.9-1.7-2.8 2.9 2.8 2.9 2.9-1.7c.9-.5.9-1.9 0-2.4Z"/></svg>Get it on Google Play</a>
                         <a class="intro-secondary" href="#contact" data-feedback="arroscape" data-track="arroscape_feedback_click">Send feedback</a>
                     </div>
                     <p id="arroscape-download-info" class="game-download-info">v0.3.5 &middot; Free &middot; Android 7.0+</p>
                 </div>
-            </div>
+                <div class="game-art" role="group" aria-label="Arroscape screenshots. Swipe sideways to see more." tabindex="0">
+                    <div class="game-phones">
+                        <figure class="game-phone"><img src="img/arroscape-home.webp" alt="Arroscape home screen with the daily puzzle, events, leagues and the next campaign levels" width="432" height="768" loading="lazy" decoding="async"></figure>
+                        <figure class="game-phone"><img src="img/arroscape-board.webp" alt="A level 3 board of orange arrows with three lives left" width="432" height="768" loading="lazy" decoding="async"></figure>
+                        <figure class="game-phone"><img src="img/arroscape-blocked.webp" alt="The same board half cleared, with a blocked arrow turned red waiting for its path to open" width="432" height="768" loading="lazy" decoding="async"></figure>
+                        <figure class="game-phone"><img src="img/arroscape-daily.webp" alt="The daily puzzle, a board of green arrows" width="432" height="768" loading="lazy" decoding="async"></figure>
+                        <figure class="game-phone"><img src="img/arroscape-events.webp" alt="The weekly Switchback event with three puzzles of rising difficulty" width="432" height="768" loading="lazy" decoding="async"></figure>
+                    </div>
+                </div>
+            </article>
 
             <details class="more-projects mb-12">
                 <summary class="more-bar">
