@@ -119,7 +119,24 @@ document.getElementById('year').textContent = new Date().getFullYear();
     bar.classList.remove('hidden'); bar.classList.add('flex');
     panels.classList.add('cs-stack');
     const band = document.getElementById('case-studies');
+    const play = document.getElementById('cs-play');
+    // Slideshow: each study stays for the length of the countdown on its tab (CSS), then the next one shows.
+    // It holds while the visitor hovers, focuses inside or scrolls away, and stops once they choose a tab.
+    let cur = 0, running = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hold = { hover: false, focus: false, away: true };
+    function timing() {
+        tabs.forEach(t => t.classList.remove('cs-timing'));
+        if (play) {
+            play.classList.toggle('cs-stopped', !running);
+            play.setAttribute('aria-label', running ? 'Pause the case study slideshow' : 'Play the case study slideshow');
+        }
+        if (!running) return;
+        void tabs[cur].offsetWidth;
+        tabs[cur].classList.add('cs-timing');
+    }
+    function held() { band.classList.toggle('cs-hold', hold.hover || hold.focus || hold.away || document.hidden); }
     function show(i) {
+        cur = i;
         if (band) band.dataset.cs = tabs[i].id.replace('tab-', '');
         tabs.forEach((t, k) => {
             const on = k === i;
@@ -130,15 +147,36 @@ document.getElementById('year').textContent = new Date().getFullYear();
             panel.classList.toggle('cs-off', !on);
             panel.setAttribute('aria-hidden', !on);
         });
+        timing();
     }
+    const choose = k => { running = false; show(k); };
     tabs.forEach((t, k) => {
-        t.addEventListener('click', () => show(k));
+        t.addEventListener('click', () => choose(k));
         t.addEventListener('keydown', e => {
             if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
             const n = (k + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-            tabs[n].focus(); show(n);
+            tabs[n].focus(); choose(n);
         });
+        t.addEventListener('animationend', e => { if (e.animationName === 'cs-count' && running) show((k + 1) % tabs.length); });
     });
+    if (band && play) {
+        play.hidden = false;
+        play.addEventListener('click', () => { running = !running; timing(); });
+        band.addEventListener('mouseenter', () => { hold.hover = true; held(); });
+        band.addEventListener('mouseleave', () => { hold.hover = false; held(); });
+        // Focus on the tabs or the pause button does not hold the slideshow; focus inside a study does.
+        band.addEventListener('focusin', e => { hold.focus = !e.target.closest('#cs-controls'); held(); });
+        band.addEventListener('focusout', () => { hold.focus = false; held(); });
+        document.addEventListener('visibilitychange', held);
+        if ('IntersectionObserver' in window) {
+            // On screen = at least 40% of the band, or half the viewport when the band is taller than that.
+            new IntersectionObserver(es => {
+                const e = es[0], need = Math.min(e.boundingClientRect.height * .4, innerHeight * .5);
+                hold.away = !e.isIntersecting || e.intersectionRect.height < need; held();
+            }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }).observe(band);
+        } else { hold.away = false; }
+        held();
+    }
     show(0);
 })();
 
