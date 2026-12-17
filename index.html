@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+    <meta charset="UTF-8">
     <meta name="google-adsense-account" content="ca-pub-4503110988198177">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fsb4CFuJjfNYvsv5VdYNe24TpjxJMhqFzj4RUC/KGU8=' https://www.googletagmanager.com; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-    <!-- Google tag (gtag.js), loaded after the page so it does not slow the first paint -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0T4R+IbYCXWgF9e4dZVij79BVj9wLopswgnNtfd/28U=' https://www.googletagmanager.com; connect-src 'self' https://api.web3forms.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <!-- Google tag (gtag.js), loaded late so it does not slow the first load -->
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -19,17 +20,22 @@
         } catch (e) {}
         gtag('js', new Date());
         gtag('config', 'G-93YCTERR36');
-        window.addEventListener('load', function () {
+        // The tag loads on the visitor's first scroll, tap or key press, or 5 s after the page loads, so it stays out of the first load
+        (function () {
+            var done = false, kinds = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
             var load = function () {
+                if (done) return;
+                done = true;
+                kinds.forEach(function (k) { removeEventListener(k, load); });
                 var g = document.createElement('script');
                 g.async = true;
                 g.src = 'https://www.googletagmanager.com/gtag/js?id=G-93YCTERR36';
                 document.head.appendChild(g);
             };
-            if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 }); else setTimeout(load, 2000);
-        });
+            kinds.forEach(function (k) { addEventListener(k, load, { once: true, passive: true }); });
+            addEventListener('load', function () { setTimeout(load, 5000); });
+        })();
     </script>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Derrick Barasa | Software Engineer in Nairobi, Kenya</title>
     <meta name="description" content="Nairobi-based software engineer building custom point of sale, e-commerce, inventory, hospital, accounting, payroll and compliance systems with M-PESA integration, for clients anywhere. Java Vert.x, Laravel, Vue.js, Flutter and Kotlin.">
@@ -211,7 +217,7 @@
     <header class="fixed top-0 left-0 right-0 z-50 bg-slate-950 border-b border-slate-800">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center">
             <a href="#" class="flex items-center gap-3 text-white hover:opacity-80 transition-opacity">
-                <img src="logo-mark-dark.png" alt="DB logo" width="305" height="235" class="h-8 sm:h-9 w-auto"><span class="hidden sm:inline text-sm font-semibold tracking-[0.2em] uppercase">Derrick Barasa</span>
+                <img src="logo-mark-dark.webp" alt="DB logo" width="156" height="120" class="h-8 sm:h-9 w-auto"><span class="hidden sm:inline text-sm font-semibold tracking-[0.2em] uppercase">Derrick Barasa</span>
             </a>
             <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
                 <a href="#projects" class="nav-link hover:text-brand-500 transition-colors">Work</a>
@@ -289,7 +295,7 @@
                     <div>
                 <a href="https://www.countcomply.com" target="_blank" rel="noopener noreferrer nofollow" tabindex="-1" aria-label="Live: open CountComply" class="relative block bg-slate-800 -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-5 rounded-t-xl overflow-hidden border-b border-slate-800/80">
                     <span class="absolute top-2 right-2 z-10 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-950/80 border border-slate-700 text-xs font-mono font-semibold text-white"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Live</span>
-                    <img src="img/countcomply.webp" alt="Screenshot of the CountComply website" width="960" height="474" loading="lazy" decoding="async" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                    <img src="img/countcomply.webp" srcset="img/countcomply-480.webp 480w, img/countcomply-720.webp 720w, img/countcomply.webp 960w" sizes="(min-width: 1024px) 390px, (min-width: 768px) 46vw, calc(100vw - 32px)" alt="Screenshot of the CountComply website" width="960" height="474" loading="lazy" decoding="async" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
                 </a>
                         <div class="flex justify-between items-start mb-4">
                             <h4 class="text-xl font-bold text-white group-hover:text-brand-500 transition-colors">CountComply</h4>
@@ -321,7 +327,7 @@
                     <div>
                 <a href="https://biopay.africa" target="_blank" rel="noopener noreferrer nofollow" tabindex="-1" aria-label="Live: open BioPay" class="relative block bg-slate-800 -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-5 rounded-t-xl overflow-hidden border-b border-slate-800/80">
                     <span class="absolute top-2 right-2 z-10 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-950/80 border border-slate-700 text-xs font-mono font-semibold text-white"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Live</span>
-                    <img src="img/biopay.webp?v=4" alt="Screenshot of the BioPay website" width="960" height="474" loading="lazy" decoding="async" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                    <img src="img/biopay.webp?v=4" srcset="img/biopay-480.webp?v=4 480w, img/biopay-720.webp?v=4 720w, img/biopay.webp?v=4 960w" sizes="(min-width: 1024px) 390px, (min-width: 768px) 46vw, calc(100vw - 32px)" alt="Screenshot of the BioPay website" width="960" height="474" loading="lazy" decoding="async" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
                 </a>
                         <div class="flex justify-between items-start mb-4">
                             <h4 class="text-xl font-bold text-white group-hover:text-brand-500 transition-colors">BioPay</h4>
@@ -354,7 +360,7 @@
                     <div>
                 <a href="https://salaryd.com" target="_blank" rel="noopener noreferrer nofollow" tabindex="-1" aria-label="Live: open Salaryd" class="relative block bg-slate-800 -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-5 rounded-t-xl overflow-hidden border-b border-slate-800/80">
                     <span class="absolute top-2 right-2 z-10 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-950/80 border border-slate-700 text-xs font-mono font-semibold text-white"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Live</span>
-                    <img src="img/salaryd.webp" alt="Screenshot of the Salaryd website" width="960" height="474" loading="lazy" decoding="async" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                    <img src="img/salaryd.webp" srcset="img/salaryd-480.webp 480w, img/salaryd-720.webp 720w, img/salaryd.webp 960w" sizes="(min-width: 1024px) 390px, (min-width: 768px) 46vw, calc(100vw - 32px)" alt="Screenshot of the Salaryd website" width="960" height="474" loading="lazy" decoding="async" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
                 </a>
                         <div class="flex justify-between items-start mb-4">
                             <h4 class="text-xl font-bold text-white group-hover:text-brand-500 transition-colors">Salaryd</h4>
@@ -392,7 +398,7 @@
                     <div>
                 <a href="https://fash.derrickbarasa.online" target="_blank" rel="noopener noreferrer nofollow" tabindex="-1" aria-label="Live: open the Couture website" class="relative block bg-slate-800 -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-5 rounded-t-xl overflow-hidden border-b border-slate-800/80">
                     <span class="absolute top-2 right-2 z-10 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-950/80 border border-slate-700 text-xs font-mono font-semibold text-white"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Live</span>
-                    <img src="img/fashion.webp?v=3" alt="Screenshot of the Couture website" width="960" height="474" loading="lazy" decoding="async" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
+                    <img src="img/fashion.webp?v=3" srcset="img/fashion-480.webp?v=3 480w, img/fashion-720.webp?v=3 720w, img/fashion.webp?v=3 960w" sizes="(min-width: 1024px) 390px, (min-width: 768px) 46vw, calc(100vw - 32px)" alt="Screenshot of the Couture website" width="960" height="474" loading="lazy" decoding="async" class="w-full h-auto group-hover:scale-[1.03] transition-transform duration-500">
                 </a>
                         <div class="flex justify-between items-start mb-4">
                             <h4 class="text-xl font-bold text-white group-hover:text-brand-500 transition-colors">Couture</h4>
