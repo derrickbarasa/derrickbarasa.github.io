@@ -189,13 +189,6 @@ input::placeholder, textarea::placeholder { color: rgb(var(--slate-500)); opacit
 .game-shots img { display: block; width: 100%; height: auto; aspect-ratio: 540 / 1085; object-fit: cover; }
 .game-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1rem; font-size: .8rem; font-weight: 600; }
 .game-download-info { margin-top: .85rem; font-size: .75rem; line-height: 1.8; color: rgb(var(--slate-500)); }
-.game-install { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgb(var(--slate-800)); font-size: .8rem; line-height: 1.8; color: rgb(var(--slate-400)); }
-.game-install summary { padding: .25rem 0; cursor: pointer; font-weight: 600; color: rgb(var(--slate-100)); }
-.game-install summary:focus-visible { outline: 2px solid rgb(var(--brand-500)); outline-offset: 4px; }
-.game-install ol { list-style: decimal; padding-left: 1.25rem; margin-top: 1rem; }
-.game-install li + li { margin-top: .65rem; }
-.game-install p { margin-top: 1rem; }
-.game-install a { text-decoration: underline; text-underline-offset: .2em; color: rgb(var(--brand-500)); }
 
 /* Services */
 .svc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3.5rem; margin-bottom: 2rem; }
@@ -320,5 +313,3 @@ input::placeholder, textarea::placeholder { color: rgb(var(--slate-500)); opacit
   .m-fold[open] > .cs-sum .ic { transform: rotate(180deg); }
 }
 
-.game-copy { margin-left: .35rem; padding: 0; background: none; border: 0; cursor: pointer; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; color: rgb(var(--brand-500)); }
-.game-copy:focus-visible { outline: 2px solid rgb(var(--brand-500)); outline-offset: 3px; }

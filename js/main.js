@@ -306,15 +306,3 @@ document.addEventListener('click', e => {
     if (el && typeof gtag === 'function') gtag('event', el.dataset.track, { link_url: el.getAttribute('href') || '' });
 });
 
-// Arroscape is an Android app: on other devices, say so and offer to copy the link for a phone
-(function () {
-    const note = document.getElementById('arroscape-desktop-note');
-    if (!note || /Android/i.test(navigator.userAgent)) return;
-    const copy = document.getElementById('arroscape-copy');
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        copy.addEventListener('click', () => {
-            navigator.clipboard.writeText(location.origin + '/#arroscape').then(() => { copy.textContent = 'Link copied'; }, () => {});
-        });
-    } else { copy.remove(); }
-    note.hidden = false;
-})();
